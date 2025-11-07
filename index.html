@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陕西文旅 - 探索千年文明</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#C19A6B', // 兵马俑土黄色
+            secondary: '#A62928', // 陕西红
+            dark: '#2D2320', // 深棕色
+            light: '#F5F1E9', // 米色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      }
+      .bg-blur {
+        backdrop-filter: blur(8px);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  </style>
+  
+  <!-- 预加载字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="font-sans bg-light text-dark antialiased">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <nav class="bg-dark/80 bg-blur text-white py-4 px-4 md:px-8">
+      <div class="container mx-auto flex justify-between items-center">
+        <a href="#" class="flex items-center space-x-2">
+          <i class="fa fa-map-marker text-primary text-2xl"></i>
+          <span class="font-serif font-bold text-xl md:text-2xl">陕西文旅</span>
+        </a>
+        
+        <!-- 桌面导航 -->
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="hover:text-primary transition-colors duration-300">首页</a>
+          <a href="#attractions" class="hover:text-primary transition-colors duration-300">景点</a>
+          <a href="#culture" class="hover:text-primary transition-colors duration-300">文化</a>
+          <a href="#food" class="hover:text-primary transition-colors duration-300">美食</a>
+          <a href="#routes" class="hover:text-primary transition-colors duration-300">路线</a>
+          <a href="#contact" class="hover:text-primary transition-colors duration-300">联系我们</a>
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+          <i class="fa fa-bars text-xl"></i>
+        </button>
+      </div>
+      
+      <!-- 移动端导航菜单 -->
+      <div id="mobile-menu" class="md:hidden hidden mt-4 bg-dark/95 rounded-lg p-4">
+        <div class="flex flex-col space-y-4">
+          <a href="#home" class="hover:text-primary transition-colors duration-300">首页</a>
+          <a href="#attractions" class="hover:text-primary transition-colors duration-300">景点</a>
+          <a href="#culture" class="hover:text-primary transition-colors duration-300">文化</a>
+          <a href="#food" class="hover:text-primary transition-colors duration-300">美食</a>
+          <a href="#routes" class="hover:text-primary transition-colors duration-300">路线</a>
+          <a href="#contact" class="hover:text-primary transition-colors duration-300">联系我们</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="relative h-screen">
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="carousel relative h-full">
+        <!-- 轮播图片 -->
+        <div class="carousel-item absolute inset-0 opacity-100 transition-opacity duration-1000">
+          <img src="https://picsum.photos/id/1036/1920/1080" alt="兵马俑" class="w-full h-full object-cover">
+        </div>
+        <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+          <img src="https://picsum.photos/id/1039/1920/1080" alt="华山" class="w-full h-full object-cover">
+        </div>
+        <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+          <img src="https://picsum.photos/id/1051/1920/1080" alt="大雁塔" class="w-full h-full object-cover">
+        </div>
+      </div>
+      
+      <!-- 渐变遮罩 -->
+      <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent"></div>
+    </div>
+    
+    <!-- 英雄内容 -->
+    <div class="relative h-full flex items-center justify-center text-center px-4">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="font-serif font-bold text-[clamp(2.5rem,8vw,5rem)] text-white text-shadow mb-6 leading-tight">
+          探索陕西<br>千年文明之旅
+        </h1>
+        <p class="text-[clamp(1rem,3vw,1.25rem)] text-white/90 text-shadow mb-8 max-w-2xl mx-auto">
+          从兵马俑到华山，从古城墙到羊肉泡馍，陕西的每一寸土地都诉说着中华文明的传奇
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#attractions" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-md transition-all duration-300 transform hover:scale-105">
+            探索景点
+          </a>
+          <a href="#routes" class="bg-transparent border-2 border-white hover:border-primary hover:bg-primary/20 text-white font-medium py-3 px-8 rounded-md transition-all duration-300">
+            查看旅游路线
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 向下滚动指示 -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <a href="#intro" class="text-white/80 hover:text-white transition-colors">
+        <i class="fa fa-angle-down text-3xl"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 简介部分 -->
+  <section id="intro" class="py-20 px-4 bg-white">
+    <div class="container mx-auto">
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2">
+          <h2 class="font-serif font-bold text-[clamp(1.5rem,3vw,2.5rem)] text-dark mb-6 relative">
+            <span class="relative z-10">陕西·中华文明的摇篮</span>
+            <span class="absolute bottom-2 left-0 w-24 h-3 bg-primary/30 -z-10"></span>
+          </h2>
+          <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+            陕西，古称"秦"，是中华文明的重要发祥地之一。这里曾是十三朝古都所在地，拥有丰富的历史遗迹和文化遗产。
+          </p>
+          <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+            从世界八大奇迹之一的秦始皇兵马俑，到险峻奇绝的西岳华山；从保存完好的明城墙，到气势恢宏的大雁塔，陕西处处是历史，步步皆文化。
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div class="text-center">
+              <div class="text-4xl font-bold text-secondary mb-2">13</div>
+              <div class="text-gray-600">古都朝代</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-secondary mb-2">58</div>
+              <div class="text-gray-600">世界遗产</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-secondary mb-2">3000+</div>
+              <div class="text-gray-600">文物古迹</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-secondary mb-2">1.2亿+</div>
+              <div class="text-gray-600">年游客量</div>
+            </div>
+          </div>
+        </div>
+        <div class="md:w-1/2 relative">
+          <div class="relative z-10 rounded-lg overflow-hidden shadow-2xl transform md:rotate-2 transition-transform hover:rotate-0 duration-500">
+            <img src="https://picsum.photos/id/1059/800/600" alt="陕西风光" class="w-full h-auto">
+          </div>
+          <div class="absolute top-8 -right-8 w-64 h-64 bg-primary/20 rounded-full -z-10"></div>
+          <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-secondary/20 rounded-full -z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 热门景点 -->
+  <section id="attractions" class="py-20 px-4 bg-light">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-serif font-bold text-[clamp(1.5rem,3vw,2.5rem)] text-dark mb-4">热门景点</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">探索陕西最具代表性的景点，感受历史与自然的完美融合</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 景点卡片 1 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/id/1053/600/400" alt="兵马俑" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-bold px-3 py-1 rounded-full">
+              世界遗产
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif font-bold text-xl mb-2">秦始皇兵马俑</h3>
+            <p class="text-gray-600 mb-4">世界八大奇迹之一，出土于西安临潼，是秦始皇陵的陪葬坑，展现了秦朝强大的军事实力。</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-half-o"></i>
+                <span class="text-gray-600 ml-2">4.8 (23,542)</span>
+              </div>
+              <a href="#" class="text-primary hover:text-secondary transition-colors">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 2 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/id/1039/600/400" alt="华山" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+            <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+              自然奇观
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif font-bold text-xl mb-2">华山</h3>
+            <p class="text-gray-600 mb-4">中国五岳之一的西岳，以险峻著称，拥有长空栈道、鹞子翻身等惊险景点，是登山爱好者的天堂。</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-o"></i>
+                <span class="text-gray-600 ml-2">4.6 (18,219)</span>
+              </div>
+              <a href="#" class="text-primary hover:text-secondary transition-colors">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 3 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/id/1051/600/400" alt="大雁塔" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-bold px-3 py-1 rounded-full">
+              世界遗产
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif font-bold text-xl mb-2">大雁塔</h3>
+            <p class="text-gray-600 mb-4">位于西安大慈恩寺内，由玄奘法师主持修建，用于存放从印度带回的佛经，是唐代建筑的杰出代表。</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-o"></i>
+                <span class="text-gray-600 ml-2">4.5 (15,876)</span>
+              </div>
+              <a href="#" class="text-primary hover:text-secondary transition-colors">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 4 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/id/1040/600/400" alt="明城墙" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+            <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+              历史遗迹
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif font-bold text-xl mb-2">西安明城墙</h3>
+            <p class="text-gray-600 mb-4">中国现存规模最大、保存最完整的古代城垣，周长13.74公里，始建于明太祖洪武三年。</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-half-o"></i>
+                <span class="text-gray-600 ml-2">4.7 (12,453)</span>
+              </div>
+              <a href="#" class="text-primary hover:text-secondary transition-colors">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 5 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/id/1054/600/400" alt="法门寺" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-bold px-3 py-1 rounded-full">
+              文化遗产
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif font-bold text-xl mb-2">法门寺</h3>
+            <p class="text-gray-600 mb-4">位于宝鸡市，因出土释迦牟尼佛指骨舍利而闻名于世，是唐代皇家寺院，佛教圣地。</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-o"></i>
+                <span class="text-gray-600 ml-2">4.4 (9,762)</span>
+              </div>
+              <a href="#" class="text-primary hover:text-secondary transition-colors">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 景点卡片 6 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/id/1041/600/400" alt="黄帝陵" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+            <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+              人文圣地
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif font-bold text-xl mb-2">黄帝陵</h3>
+            <p class="text-gray-600 mb-4">位于延安市黄陵县，是中华民族始祖轩辕黄帝的陵寝，被誉为"天下第一陵"。</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-o"></i>
+                <span class="text-gray-600 ml-2">4.3 (8,321)</span>
+              </div>
+              <a href="#" class="text-primary hover:text-secondary transition-colors">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="#" class="inline-block bg-dark hover:bg-dark/90 text-white font-medium py-3 px-8 rounded-md transition-all duration-300 transform hover:scale-105">
+          查看全部景点 <i class="fa fa-long-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文化体验 -->
+  <section id="culture" class="py-20 px-4 bg-white">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-serif font-bold text-[clamp(1.5rem,3vw,2.5rem)] text-dark mb-4">陕西文化体验</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">感受陕西独特的文化魅力，体验千年传承的民俗风情</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+        <div class="order-2 md:order-1">
+          <h3 class="font-serif font-bold text-2xl mb-4 text-secondary">秦腔艺术</h3>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            秦腔，中国最古老的戏剧之一，起源于西周时期，距今已有2000多年历史。它以高亢激昂、粗犷豪放的风格著称，被誉为"中国戏曲活化石"。
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            在陕西，您可以在西安易俗社等百年剧院欣赏到正宗的秦腔表演，感受这一古老艺术的独特魅力。
+          </p>
+          <a href="#" class="inline-flex items-center text-primary hover:text-secondary font-medium transition-colors">
+            了解更多秦腔文化 <i class="fa fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+        <div class="order-1 md:order-2">
+          <img src="https://picsum.photos/id/1074/800/600" alt="秦腔表演" class="w-full h-auto rounded-lg shadow-lg">
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <img src="https://picsum.photos/id/1060/800/600" alt="陕西剪纸" class="w-full h-auto rounded-lg shadow-lg">
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-2xl mb-4 text-secondary">传统手工艺</h3>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            陕西拥有丰富的传统手工艺，如西安剪纸、凤翔泥塑、户县农民画等，这些工艺品色彩鲜艳、造型独特，蕴含着深厚的文化内涵。
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            您可以在西安书院门、永兴坊等文化街区亲手体验这些传统工艺的制作过程，带走一份独特的陕西记忆。
+          </p>
+          <a href="#" class="inline-flex items-center text-primary hover:text-secondary font-medium transition-colors">
+            探索传统手工艺 <i class="fa fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- 文化活动日历 -->
+      <div class="mt-20 bg-light rounded-xl p-8 shadow-lg">
+        <h3 class="font-serif font-bold text-2xl mb-8 text-center">陕西文化活动日历</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+            <div class="text-secondary font-bold text-lg mb-2">西安城墙新春灯会</div>
+            <div class="text-gray-600 mb-4"><i class="fa fa-calendar mr-2"></i> 每年1月-2月</div>
+            <p class="text-gray-700">西安城墙举办的大型灯会，展示传统与现代结合的彩灯艺术，吸引数百万游客。</p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+            <div class="text-secondary font-bold text-lg mb-2">黄帝陵祭祖大典</div>
+            <div class="text-gray-600 mb-4"><i class="fa fa-calendar mr-2"></i> 每年清明节</div>
+            <p class="text-gray-700">国家级非物质文化遗产，海内外华人共同祭拜中华民族始祖轩辕黄帝的盛大典礼。</p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+            <div class="text-secondary font-bold text-lg mb-2">丝绸之路国际旅游节</div>
+            <div class="text-gray-600 mb-4"><i class="fa fa-calendar mr-2"></i> 每年5月-6月</div>
+            <p class="text-gray-700">展示丝绸之路沿线国家文化风情的国际盛会，包含多种文化交流活动。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 陕西美食 -->
+  <section id="food" class="py-20 px-4 bg-dark text-white">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-serif font-bold text-[clamp(1.5rem,3vw,2.5rem)] mb-4">陕西美食</h2>
+        <p class="text-gray-300 max-w-2xl mx-auto text-lg">品味陕西独特的饮食文化，感受千年古都的舌尖魅力</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 美食卡片 1 -->
+        <div class="bg-dark-800 bg-opacity-50 rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/1080/600/400" alt="羊肉泡馍" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif font-bold text-xl mb-2">羊肉泡馍</h3>
+            <p class="text-gray-300 text-sm">陕西最具代表性的传统美食，将掰碎的馍与羊肉汤、羊肉一起煮制而成，香气四溢。</p>
+          </div>
+        </div>
+        
+        <!-- 美食卡片 2 -->
+        <div class="bg-dark-800 bg-opacity-50 rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/1082/600/400" alt="肉夹馍" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif font-bold text-xl mb-2">肉夹馍</h3>
+            <p class="text-gray-300 text-sm">中国"汉堡"，外酥里嫩的白吉馍夹着腊汁肉，肥而不腻，瘦而不柴，香气扑鼻。</p>
+          </div>
+        </div>
+        
+        <!-- 美食卡片 3 -->
+        <div class="bg-dark-800 bg-opacity-50 rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/1079/600/400" alt="biangbiang面" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif font-bold text-xl mb-2">BiangBiang面</h3>
+            <p class="text-gray-300 text-sm">陕西八大怪之一"面条像裤带"的代表，宽如裤带的面条配上秘制酱料，口感筋道。</p>
+          </div>
+        </div>
+        
+        <!-- 美食卡片 4 -->
+        <div class="bg-dark-800 bg-opacity-50 rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/1083/600/400" alt="凉皮" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif font-bold text-xl mb-2">凉皮</h3>
+            <p class="text-gray-300 text-sm">陕西特色小吃，以米皮或面皮为主，配以豆芽、黄瓜丝和秘制调料，清爽可口。</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 美食街区推荐 -->
+      <div class="mt-16 bg-white/10 rounded-xl p-8">
+        <h3 class="font-serif font-bold text-2xl mb-6 text-center">美食街区推荐</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-cutlery text-white text-3xl"></i>
+            </div>
+            <h4 class="font-bold text-xl mb-2">永兴坊</h4>
+            <p class="text-gray-300">汇集陕西各地特色美食，可一站式品尝陕西10个地市的经典小吃。</p>
+          </div>
+          <div class="text-center">
+            <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-shopping-bag text-white text-3xl"></i>
+            </div>
+            <h4 class="font-bold text-xl mb-2">回民街</h4>
+            <p class="text-gray-300">西安著名的美食文化街区，以西北少数民族特色美食为主，历史悠久。</p>
+          </div>
+          <div class="text-center">
+            <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-map-signs text-white text-3xl"></i>
+            </div>
+            <h4 class="font-bold text-xl mb-2">袁家村</h4>
+            <p class="text-gray-300">体验关中民俗文化的村落，聚集了众多传统手工艺和地道陕西农家美食。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 旅游路线 -->
+  <section id="routes" class="py-20 px-4 bg-light">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-serif font-bold text-[clamp(1.5rem,3vw,2.5rem)] text-dark mb-4">精选旅游路线</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">为您精心设计的陕西旅游路线，让您深度体验陕西的魅力</p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- 路线卡片 1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg flex flex-col md:flex-row">
+          <div class="md:w-2/5">
+            <img src="https://picsum.photos/id/1056/600/800" alt="西安古都游" class="w-full h-full object-cover">
+          </div>
+          <div class="md:w-3/5 p-6 md:p-8">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="font-serif font-bold text-2xl text-dark">西安古都4日游</h3>
+              <div class="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full text-sm">
+                4天3晚
+              </div>
+            </div>
+            <div class="flex items-center mb-6">
+              <div class="flex text-yellow-500 mr-3">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-half-o"></i>
+              </div>
+              <span class="text-gray-600">4.8 (1,256 评价)</span>
+            </div>
+            <div class="mb-6">
+              <h4 class="font-bold text-lg mb-2">行程亮点：</h4>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-start">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>参观兵马俑、华清池、大雁塔等世界文化遗产</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>漫步明城墙，骑行感受古都风貌</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>品尝回民街、永兴坊特色美食</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>欣赏大唐不夜城灯光秀和精彩表演</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-auto flex justify-between items-center">
+              <div>
+                <span class="text-2xl font-bold text-dark">¥1,699</span>
+                <span class="text-gray-500 ml-1">/人起</span>
+              </div>
+              <a href="#" class="bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-6 rounded-md transition-all duration-300">
+                查看详情
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 路线卡片 2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg flex flex-col md:flex-row">
+          <div class="md:w-2/5">
+            <img src="https://picsum.photos/id/1039/600/800" alt="陕西全景游" class="w-full h-full object-cover">
+          </div>
+          <div class="md:w-3/5 p-6 md:p-8">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="font-serif font-bold text-2xl text-dark">陕西全景7日游</h3>
+              <div class="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full text-sm">
+                7天6晚
+              </div>
+            </div>
+            <div class="flex items-center mb-6">
+              <div class="flex text-yellow-500 mr-3">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <span class="text-gray-600">4.9 (876 评价)</span>
+            </div>
+            <div class="mb-6">
+              <h4 class="font-bold text-lg mb-2">行程亮点：</h4>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-start">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>西安、华山、延安、宝鸡多地深度游览</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>登华山体验惊险刺激的长空栈道</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>参观法门寺，感受佛教文化</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                  <span>延安红色之旅，重温革命历史</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-auto flex justify-between items-center">
+              <div>
+                <span class="text-2xl font-bold text-dark">¥2,999</span>
+                <span class="text-gray-500 ml-1">/人起</span>
+              </div>
+              <a href="#" class="bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-6 rounded-md transition-all duration-300">
+                查看详情
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 季节推荐 -->
+      <div class="mt-20">
+        <h3 class="font-serif font-bold text-2xl mb-8 text-center">陕西旅游最佳季节</h3>
+        <div class="relative">
+          <canvas id="seasonChart" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们 -->
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="font-serif font-bold text-[clamp(1.5rem,3vw,2.5rem)] text-dark mb-6">联系我们</h2>
+          <p class="text-gray-600 mb-8 text-lg">如果您有任何关于陕西旅游的问题或需求，欢迎随时联系我们，我们将竭诚为您服务</p>
+          
+          <div class="space-y-6 mb-8">
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fa fa-map-marker text-primary text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1">地址</h4>
+                <p class="text-gray-600">陕西省西安市碑林区长安北路15号陕西文旅大厦</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fa fa-phone text-primary text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1">电话</h4>
+                <p class="text-gray-600">400-123-4567</p>
+                <p class="text-gray-600">029-87654321</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fa fa-envelope text-primary text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1">邮箱</h4>
+                <p class="text-gray-600">info@shaanxi-tourism.com</p>
+                <p class="text-gray-600">service@shaanxi-tourism.com</p>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="font-bold text-lg mb-4">关注我们</h4>
+            <div class="flex space-x-4">
+              <a href="#" class="w-10 h-10 bg-dark hover:bg-primary text-white rounded-full flex items-center justify-center transition-colors duration-300">
+                <i class="fa fa-weixin"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-dark hover:bg-primary text-white rounded-full flex items-center justify-center transition-colors duration-300">
+                <i class="fa fa-weibo"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-dark hover:bg-primary text-white rounded-full flex items-center justify-center transition-colors duration-300">
+                <i class="fa fa-instagram"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-dark hover:bg-primary text-white rounded-full flex items-center justify-center transition-colors duration-300">
+                <i class="fa fa-youtube-play"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="bg-light rounded-xl p-8 shadow-lg">
+            <h3 class="font-serif font-bold text-2xl mb-6">在线咨询</h3>
+            <form>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label for="name" class="block text-gray-700 mb-2">姓名</label>
+                  <input type="text" id="name" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入您的姓名">
+                </div>
+                <div>
+                  <label for="phone" class="block text-gray-700 mb-2">电话</label>
+                  <input type="tel" id="phone" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入您的电话">
+                </div>
+              </div>
+              <div class="mb-6">
+                <label for="email" class="block text-gray-700 mb-2">邮箱</label>
+                <input type="email" id="email" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入您的邮箱">
+              </div>
+              <div class="mb-6">
+                <label for="subject" class="block text-gray-700 mb-2">咨询主题</label>
+                <select id="subject" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                  <option value="">请选择咨询主题</option>
+                  <option value="route">旅游路线咨询</option>
+                  <option value="ticket">门票预订</option>
+                  <option value="hotel">酒店预订</option>
+                  <option value="transport">交通信息</option>
+                  <option value="other">其他问题</option>
+                </select>
+              </div>
+              <div class="mb-6">
+                <label for="message" class="block text-gray-700 mb-2">咨询内容</label>
+                <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入您的咨询内容"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-secondary hover:bg-secondary/90 text-white font-medium py-3 px-6 rounded-md transition-all duration-300 transform hover:scale-[1.02]">
+                提交咨询
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅区域 -->
+  <section class="py-16 px-4 bg-primary text-white">
+    <div class="container mx-auto">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="font-serif font-bold text-[clamp(1.5rem,3vw,2rem)] mb-4">订阅陕西文旅资讯</h2>
+        <p class="text-white/80 mb-8 text-lg">第一时间获取陕西旅游最新资讯、优惠活动和文化节庆信息</p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+          <input type="email" placeholder="请输入您的邮箱地址" class="flex-grow px-4 py-3 rounded-md text-dark focus:outline-none focus:ring-2 focus:ring-white">
+          <button type="submit" class="bg-dark hover:bg-dark/90 text-white font-medium py-3 px-6 rounded-md transition-all duration-300 whitespace-nowrap">
+            立即订阅
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8 px-4">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <i class="fa fa-map-marker text-primary text-2xl"></i>
+            <span class="font-serif font-bold text-xl">陕西文旅</span>
+          </div>
+          <p class="text-gray-400 mb-6">
+            探索千年文明，感受陕西魅力。我们致力于为您提供最优质的陕西旅游体验和服务。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-weibo text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-youtube-play text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-bold text-lg mb-6">快速链接</h4>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-gray-400 hover:text-primary transition-colors">首页</a></li>
+            <li><a href="#attractions" class="text-gray-400 hover:text-primary transition-colors">热门景点</a></li>
+            <li><a href="#culture" class="text-gray-400 hover:text-primary transition-colors">文化体验</a></li>
+            <li><a href="#food" class="text-gray-400 hover:text-primary transition-colors">陕西美食</a></li>
+            <li><a href="#routes" class="text-gray-400 hover:text-primary transition-colors">旅游路线</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-primary transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-bold text-lg mb-6">旅游资源</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">酒店预订</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">交通指南</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">门票预订</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">旅游攻略</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">常见问题</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">旅游保险</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-bold text-lg mb-6">实用信息</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">天气查询</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">旅游投诉</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">紧急救援</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">当地法规</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">货币兑换</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">语言服务</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 mt-8 text-center text-gray-500 text-sm">
+        <p>© 2023 陕西文旅官方网站 版权所有 | 陕ICP备12345678号</p>
+        <p class="mt-2">旅游投诉电话：12301 | 旅游服务热线：12345</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-secondary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform transition-all duration-300 opacity-0 translate-y-10">
+    <i class="fa fa-angle-up text-xl"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 100) {
+        navbar.classList.add('bg-dark', 'shadow-lg');
+        navbar.classList.remove('bg-transparent');
+        backToTop.classList.remove('opacity-0', 'translate-y-10');
+        backToTop.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        navbar.classList.remove('bg-dark', 'shadow-lg');
+        navbar.classList.add('bg-transparent');
+        backToTop.classList.add('opacity-0', 'translate-y-10');
+        backToTop.classList.remove('opacity-100', 'translate-y-0');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuToggle.querySelector('i');
+      if (icon.classList.contains('fa-bars')) {
+        icon.classList.replace('fa-bars', 'fa-times');
+      } else {
+        icon.classList.replace('fa-times', 'fa-bars');
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // 关闭移动端菜单
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          const icon = menuToggle.querySelector('i');
+          icon.classList.replace('fa-times', 'fa-bars');
+        }
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 返回顶部
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 轮播图
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    let currentSlide = 0;
+    
+    function showSlide(index) {
+      carouselItems.forEach(item => {
+        item.classList.add('opacity-0');
+        item.classList.remove('opacity-100');
+      });
+      
+      carouselItems[index].classList.add('opacity-100');
+      carouselItems[index].classList.remove('opacity-0');
+    }
+    
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % carouselItems.length;
+      showSlide(currentSlide);
+    }
+    
+    // 每5秒切换一次轮播
+    setInterval(nextSlide, 5000);
+    
+    // 季节推荐图表
+    const ctx = document.getElementById('seasonChart').getContext('2d');
+    const seasonChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['春季 (3-5月)', '夏季 (6-8月)', '秋季 (9-11月)', '冬季 (12-2月)'],
+        datasets: [{
+          label: '游客满意度',
+          data: [4.5, 4.2, 4.8, 4.3],
+          backgroundColor: [
+            'rgba(193, 154, 107, 0.7)',
+            'rgba(166, 41, 40, 0.7)',
+            'rgba(45, 35, 32, 0.7)',
+            'rgba(193, 154, 107, 0.7)'
+          ],
+          borderColor: [
+            'rgba(193, 154, 107, 1)',
+            'rgba(166, 41, 40, 1)',
+            'rgba(45, 35, 32, 1)',
+            'rgba(193, 154, 107, 1)'
+          ],
+          borderWidth: 1
+        }, {
+          label: '平均温度 (°C)',
+          data: [15, 28, 18, 5],
+          type: 'line',
+          fill: false,
+          borderColor: 'rgba(166, 41, 40, 1)',
+          tension: 0.1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 5,
+            title: {
+              display: true,
+              text: '满意度评分 (满分5分)'
+            }
+          }
+        },
+        plugins: {
+          tooltip: {
+            mode: 'index',
+            intersect: false
+          },
+          legend: {
+            position: 'top',
+          },
+          title: {
+            display: true,
+            text: '陕西旅游季节对比'
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
